@@ -1,0 +1,1 @@
+Welcome to the rails_email_preview wiki!
