@@ -42,3 +42,47 @@ You can integrate it with rails_email_preview with a simple helper:
         result
       end
     end
+    
+The helper above will render content from CMS, and also add an appropriate Edit in CMS link when rendered in email preview.
+
+Notice how we pass `from_email=true` to the CMS in the helper. This is so that we can override CMS to only show the form and no navigation.
+
+Place this in `app/views/layouts/cms_admin/_body.html.haml`
+
+    %body#comfy{:class => "c-#{params[:controller].slugify} a-#{params[:action].slugify}"}
+      = cms_hook :header
+      - if params[:from_email]
+        .body-wrapper
+          .center-column{:style => 'margin:0'}
+            = render :partial => 'layouts/cms_admin/center'
+      - else
+        .body-wrapper
+          .left-column
+            .left-column-content
+              = render :partial => 'layouts/cms_admin/left'
+          .right-column
+            .right-column-content
+              = render :partial => 'layouts/cms_admin/right'
+          .center-column
+            = render :partial => 'layouts/cms_admin/center'
+            = render :partial => 'layouts/cms_admin/footer'
+
+Now in your email you view can do:
+
+    # my_email.html.slim
+    = cms_email_snippet
+
+Note that you can use undocumented `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.:
+
+    # confirmation_email.html.slim
+    # define method for use within the snippet as {{cms:helper:confirm_link:Confirm your account}}
+    ruby:      
+      def confirm_link(text = '')
+        link_to text, confirmation_url(@resource, confirmation_token: @resource.confirmation_token)
+      end
+    = cms_email_snippet
+
+You can also put multiple snippets in an email, and each will get its own edit link:
+
+    = cms_email_snippet email_id + '-first'
+    = cms_email_snippet email_id + '-second'
