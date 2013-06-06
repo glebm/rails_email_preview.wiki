@@ -44,7 +44,7 @@ You can integrate it with rails_email_preview with a simple helper:
       end
     end
     
-The helper above will render content from CMS, and also add an appropriate Edit in CMS link when rendered in email preview.
+The helper above will render content from CMS, and also add an `✎ Edit text` when rendered in email preview.
 
 For better user experience we can override CMS to hide all navigation and just show the form when rendered from Rails Email Preview.
 
