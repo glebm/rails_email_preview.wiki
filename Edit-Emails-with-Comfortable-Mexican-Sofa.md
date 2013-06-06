@@ -46,9 +46,7 @@ You can integrate it with rails_email_preview with a simple helper:
     
 The helper above will render content from CMS, and also add an appropriate Edit in CMS link when rendered in email preview.
 
-Notice how we pass `from_email=true` to the CMS in the helper. This is so that we can override CMS to only show the form and no navigation.
-
-Place this in `app/views/layouts/cms_admin/_body.html.haml`
+Notice how we pass `from_email=true` to the CMS in the helper. This is so that we can override CMS to only show the form and no navigation. Place this in `app/views/layouts/cms_admin/_body.html.haml`
 
     %body#comfy{:class => "c-#{params[:controller].slugify} a-#{params[:action].slugify}"}
       = cms_hook :header
