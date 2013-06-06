@@ -90,4 +90,4 @@ You can also put multiple snippets in an email, and each will get its own edit l
 
 This is what the end result looks like:
 
-    ![CMS integration screenshot](http://screencloud.net//img/screenshots/c3437edd8cdd52dbff58663a0b30d6ca.png)
+![CMS integration screenshot](http://screencloud.net//img/screenshots/c3437edd8cdd52dbff58663a0b30d6ca.png)
