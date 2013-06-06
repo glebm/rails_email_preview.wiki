@@ -29,9 +29,9 @@ You can integrate it with rails_email_preview with a simple helper:
                        unless content
                          prefill_from_default = {label: label, content: default_site.snippets.find_by_identifier(snippet_id).content}
                        end
-                       edit_cms_admin_site_snippet_path(site_id: site.id, id: snippet.id, from_email: true, snippet: prefill_from_default||nil)
+                       edit_cms_admin_site_snippet_path(site_id: site.id, id: snippet.id, snippet: prefill_from_default||nil)
                      else
-                       new_cms_admin_site_snippet_path(site_id: site.id, from_email: true, snippet: {
+                       new_cms_admin_site_snippet_path(site_id: site.id, snippet: {
                            label:        label,
                            identifier:   snippet_id,
                            category_ids: [site.categories.find_by_label('email').try(:id)]
@@ -46,25 +46,23 @@ You can integrate it with rails_email_preview with a simple helper:
     
 The helper above will render content from CMS, and also add an appropriate Edit in CMS link when rendered in email preview.
 
-Notice how we pass `from_email=true` to the CMS in the helper. This is so that we can override CMS to only show the form and no navigation. Place this in `app/views/layouts/cms_admin/_body.html.haml`
+For better user experience we can override CMS to hide all navigation and just show the form when rendered from Rails Email Preview.
 
-    %body#comfy{:class => "c-#{params[:controller].slugify} a-#{params[:action].slugify}"}
-      = cms_hook :header
-      - if params[:from_email]
-        .body-wrapper
-          .center-column{:style => 'margin:0'}
-            = render :partial => 'layouts/cms_admin/center'
-      - else
-        .body-wrapper
-          .left-column
-            .left-column-content
-              = render :partial => 'layouts/cms_admin/left'
-          .right-column
-            .right-column-content
-              = render :partial => 'layouts/cms_admin/right'
-          .center-column
-            = render :partial => 'layouts/cms_admin/center'
-            = render :partial => 'layouts/cms_admin/footer'
+Add this to CMS initializer:
+
+    ComfortableMexicanSofa::ViewHooks.add :header, 'layouts/cms_admin/hide_nav_in_iframe'
+
+And place this under `app/views/layouts/cms_admin/_hide_nav_in_iframe.html.slim`
+
+    -# Hide nav when rendering inside rails_email_preview
+    javascript:
+      jQuery(function($) {
+        if (window.parent && /email/.test(parent.location.href)) {
+          $('.left-column,.right-column').hide();
+          $('.center-column').css('margin', 0);
+        }
+      });
+
 
 Now in your email you view can do:
 
