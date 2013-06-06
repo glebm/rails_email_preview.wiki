@@ -3,11 +3,12 @@ Comfortable mexican sofa provides editable snippets on a per-site basis (sites c
 You can integrate it with rails_email_preview with a simple helper:
 
     module MailerHelper
-
+      # tie mailer/action with CMS identifiers
       def email_id
         "#{controller.class.name.underscore}-#{action_name}"
       end
 
+      # render email snippet, with edit link if in preview
       def cms_email_snippet(email_id = self.email_id)
         snippet_id = "email-#{email_id}"
         site       = Cms::Site.find_by_locale(I18n.locale)
@@ -86,3 +87,7 @@ You can also put multiple snippets in an email, and each will get its own edit l
 
     = cms_email_snippet email_id + '-first'
     = cms_email_snippet email_id + '-second'
+
+This is what the end result looks like:
+
+    ![CMS integration screenshot](http://screencloud.net//img/screenshots/c3437edd8cdd52dbff58663a0b30d6ca.png)
