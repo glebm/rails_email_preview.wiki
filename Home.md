@@ -1,1 +1,1 @@
-Welcome to the rails_email_preview wiki!
+* [[Edit Emails with Comfortable Mexican Sofa]]
