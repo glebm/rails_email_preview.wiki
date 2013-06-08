@@ -69,7 +69,7 @@ Now in your email you view can do:
     # my_email.html.slim
     = cms_email_snippet
 
-Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: (_need link to cms helper docs here_) 
+Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: - _need link to cms helper docs here!_
 
     # confirmation_email.html.slim
     # define method for use within the snippet as {{cms:helper:confirm_link:Confirm your account}}
