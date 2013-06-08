@@ -1,6 +1,6 @@
 Comfortable mexican sofa provides editable snippets on a per-site basis (sites can be mirrored, e.g. per locale).
 
-You can integrate it with [rails_email_preview](https://github.com/glebm/rails_email_preview) with a simple helper:
+You can integrate it with [Rails Email Preview](https://github.com/glebm/rails_email_preview) with a simple helper:
 
     module MailerHelper
       # tie mailer/action with CMS identifiers
