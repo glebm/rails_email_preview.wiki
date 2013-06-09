@@ -2,9 +2,9 @@
 
 Comfortable mexican sofa provides editable snippets on a per-site basis (sites can be mirrored, e.g. per locale). REP comes with CMS integration.
 
-Simply require the integration in an initializer:
+Simply add this to an initializer:
 
-   require 'rails_email_preview/integrations/comfortable_mexica_sofa'
+    require 'rails_email_preview/integrations/comfortable_mexica_sofa'
 
 Now in your email you can use subject and body from an automatically associated CMS snippet: 
 
