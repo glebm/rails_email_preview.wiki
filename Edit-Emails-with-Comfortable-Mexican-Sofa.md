@@ -6,6 +6,8 @@ Simply add this to an initializer:
 
     require 'rails_email_preview/integrations/comfortable_mexica_sofa'
 
+This will make `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content, and will customize the edit page.
+
 Now in your email you can use subject and body from an automatically associated CMS snippet: 
 
     # my_mailer.rb
