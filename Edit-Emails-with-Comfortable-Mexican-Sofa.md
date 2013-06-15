@@ -1,19 +1,20 @@
-![CMS integration screenshot](http://screencloud.net//img/screenshots/b000595dbd13ae061373fd1473f113ba.png)
-
 Comfortable mexican sofa provides editable snippets on a per-site basis (sites can be mirrored, e.g. per locale). REP comes with CMS integration.
 
 Simply add this to an initializer:
 
     require 'rails_email_preview/integrations/comfortable_mexica_sofa'
 
-This will make `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content, and will customize the edit page.
+This will make `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content pointing to a customized snippet edit page.
 
-Now in your email you can use subject and body from an automatically associated CMS snippet: 
+![CMS integration screenshot](http://screencloud.net//img/screenshots/b000595dbd13ae061373fd1473f113ba.png)
+
+Now in your email you can use subject and body from the automatically associated CMS snippet: 
 
     # my_mailer.rb
-    def my_email
+    def my_email(user_id)
       # you can provide values to be interpolated with %{}
-      mail subject: cms_email_subject(some_var: "value"), ...
+      # e.g if subject is "Hello %{user}"
+      mail subject: cms_email_subject(user: find_user(user_id).name)
     end
 
     # my_email.html.slim
@@ -34,7 +35,7 @@ You can also put multiple snippets in the email body, and each will get its own 
     = cms_email_snippet cms_email_id + '-first'
     = cms_email_snippet cms_email_id + '-second'
 
-If you are like me, and prefer to write your emails in markdown, add this to your mailer helper:
+You can add a filter around cms_email_snippet, e.g. to render in Markdown using [kramdown](https://github.com/gettalong/kramdown):
 
     def cms_email_snippet(*args)
       Kramdown::Document.new(super).to_html.html_safe
