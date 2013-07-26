@@ -58,4 +58,4 @@ Or, for a CodeMirror editor other than html set the appropriate `data-cm_mode` a
 
 You need to have `gem 'haml'` in your Gemfile or reformat the view to your templating language of choice.
 
-NB: If customized like this, to receive any updates for that from upstream you will need to repeat the procedure each time
+NB: If customized like this, to receive any updates for `_form.html.haml` from upstream you will need to repeat the procedure each time.
