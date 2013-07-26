@@ -52,7 +52,7 @@ Now find the line with `= form.text_area :content` and replace it with:
 
     = form.text_area :content, data: {rich_text: true}
 
-Or, for a CodeMirror editor other than html, which is default, add `data-cm_mode` attribute, e.g. for markdown ([full list of modes on codemirror.net](http://codemirror.net/)):
+Or, for a CodeMirror editor other than html set the appropriate `data-cm_mode` attribute. See [full list of modes on codemirror.net](http://codemirror.net/). E.g for a Markdown editor:
 
     = form.text_area :content, data: {cm_mode: 'text/x-markdown'}
 
