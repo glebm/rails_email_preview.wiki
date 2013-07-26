@@ -43,7 +43,7 @@ You can add a filter around cms_email_snippet, e.g. to render in Markdown using 
 
 ## Rich text / markup editor
 
-While CMS does not provide a configuration option for choosing the editor to use, you can simply override the file like with any Rails engine:
+While CMS does not provide a configuration option for changing the editor from default CodeMirror html source editor, you can simply override the file like with any Rails engine:
 
     mkdir -p app/views/cms_admin/snippets
     cp $(bundle show comfortable_mexican_sofa)/app/views/cms_admin/snippets/_form.html.haml app/views/cms_admin/snippets/_form.html.haml
