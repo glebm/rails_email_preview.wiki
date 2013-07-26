@@ -40,3 +40,20 @@ You can add a filter around cms_email_snippet, e.g. to render in Markdown using 
     def cms_email_snippet(*args)
       Kramdown::Document.new(super).to_html.html_safe
     end
+
+## Rich text / markup editor
+
+While CMS does not provide a configuration option, you can simply override the file like with any Rails engine:
+
+    mkdir -p app/views/cms_admin/snippets
+    cp $(bundle show comfortable_mexican_sofa)/app/views/cms_admin/snippets/_form.html.haml app/views/cms_admin/snippets/_form.html.haml
+    
+Now find the line with `= form.text_area :content` and replace it with:
+
+    = form.text_area :content, data: {rich_text: true}
+
+Or, for a CodeMirror editor other than html, which is default, add `data-cm_mode` attribute, e.g. for markdown ([full list of modes on codemirror.net](http://codemirror.net/)):
+
+    = form.text_area :content, data: {cm_mode: 'text/x-markdown'}
+
+You need to have `gem 'haml'` in your Gemfile or reformat the view to your templating language of choice.
