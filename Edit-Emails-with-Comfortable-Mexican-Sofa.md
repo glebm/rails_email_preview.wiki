@@ -23,8 +23,9 @@ Now in your email you can use subject and body from the automatically associated
 Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: - _need link to cms helper docs here!_
 
     # confirmation_email.html.slim
-    # define method for use within the snippet as {{cms:helper:confirm_link:Confirm your account}}
+    # you can define helper methods in helpers or inline:
     ruby:      
+      # usage: {{cms:helper:confirm_link:Confirm your account}}
       def confirm_link(text = '')
         link_to text, confirmation_url(@resource, confirmation_token: @resource.confirmation_token)
       end
