@@ -22,14 +22,11 @@ Now in your email you can use subject and body from the automatically associated
 
 Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: - _need link to cms helper docs here!_
 
-    # confirmation_email.html.slim
-    # you can define helper methods in helpers or inline:
-    ruby:      
-      # usage: {{cms:helper:confirm_link:Confirm your account}}
-      def confirm_link(text = '')
-        link_to text, confirmation_url(@resource, confirmation_token: @resource.confirmation_token)
-      end
-    = cms_email_snippet
+    # app/helpers/mailer_helper.rb:
+    # usage: {{cms:helper:confirmation_link:Confirm your account}}
+    def confirmation_link(text = '')
+      link_to text, confirmation_url(@resource, confirmation_token: @resource.confirmation_token)
+    end
 
 You can also put multiple snippets in the email body, and each will get its own edit link:
 
