@@ -10,14 +10,14 @@ This will make `cms_email_subject` and `cms_email_snippet` methods available to 
 
 Now in your email you can use subject and body from the automatically associated CMS snippet: 
 
-    # my_mailer.rb
-    def my_email(user_id)
+    # account_mailer.rb
+    def confirmation_email(user_id)
       # you can provide values to be interpolated with %{}
-      # e.g if subject is "Hello %{user}"
+      # e.g. "Hello %{user}"
       mail subject: cms_email_subject(user: find_user(user_id).name)
     end
 
-    # my_email.html.slim
+    # confirmation_email.html.slim
     = cms_email_snippet 
 
 Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: - _need link to cms helper docs here!_
@@ -30,6 +30,7 @@ Note that you can use `{{cms:helper:}}` tag to call methods with string argument
 
 You can also put multiple snippets in the email body, and each will get its own edit link:
 
+    # confirmation_email.html.slim
     = cms_email_snippet cms_email_id + '-first'
     = cms_email_snippet cms_email_id + '-second'
 
