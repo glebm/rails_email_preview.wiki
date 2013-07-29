@@ -28,12 +28,6 @@ Note that you can use `{{cms:helper:}}` tag to call methods with string argument
       link_to text, confirmation_url(@resource, confirmation_token: @resource.confirmation_token)
     end
 
-You can also put multiple snippets in the email body, and each will get its own edit link:
-
-    # confirmation_email.html.slim
-    = cms_email_snippet cms_email_id + '-first'
-    = cms_email_snippet cms_email_id + '-second'
-
 You can add a filter around cms_email_snippet, e.g. to render in Markdown using [kramdown](https://github.com/gettalong/kramdown):
 
     def cms_email_snippet(*args)
