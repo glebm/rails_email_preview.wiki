@@ -6,10 +6,6 @@ Simply add this to an initializer:
 
 This will make `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content pointing to a customized snippet edit page.
 
-![CMS integration screenshot](http://screencloud.net//img/screenshots/b000595dbd13ae061373fd1473f113ba.png)
-
-You can customize the link's style via `config.edit_link_style` css.
-
 Now in your email you can use subject and body from the automatically associated CMS snippet: 
 
     # account_mailer.rb
@@ -21,6 +17,10 @@ Now in your email you can use subject and body from the automatically associated
 
     # confirmation_email.html.slim
     = cms_email_snippet 
+
+![CMS integration screenshot](http://screencloud.net//img/screenshots/b000595dbd13ae061373fd1473f113ba.png)
+
+You can customize the link's style via `config.edit_link_style` css.
 
 Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: - _need link to cms helper docs here!_
 
