@@ -1,5 +1,7 @@
 Comfortable mexican sofa provides editable snippets on a per-site basis (sites can be mirrored, e.g. per locale). REP comes with CMS integration.
 
+![CMS integration screenshot](http://screencloud.net//img/screenshots/b000595dbd13ae061373fd1473f113ba.png)
+
 Simply add this to an initializer:
 
     require 'rails_email_preview/integrations/comfortable_mexica_sofa'
@@ -18,10 +20,6 @@ Now in your email you can use subject and body from the automatically associated
     # confirmation_email.html.slim
     = cms_email_snippet 
 
-![CMS integration screenshot](http://screencloud.net//img/screenshots/b000595dbd13ae061373fd1473f113ba.png)
-
-You can customize the link's style via `config.edit_link_style` css.
-
 Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context, e.g.: - _need link to cms helper docs here!_
 
     # app/helpers/mailer_helper.rb:
@@ -35,6 +33,8 @@ You can add a filter around cms_email_snippet, e.g. to render in Markdown using 
     def cms_email_snippet(*args)
       Kramdown::Document.new(super).to_html.html_safe
     end
+
+You can customize the link's style via `config.edit_link_style` css.
 
 ## Rich text / markup editor
 
