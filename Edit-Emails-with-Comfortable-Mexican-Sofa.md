@@ -54,3 +54,20 @@ Or, for a CodeMirror editor other than html set the appropriate `data-cm_mode` a
 You need to have `gem 'haml'` in your Gemfile or reformat the view to your templating language of choice.
 
 NB: If customized like this, to receive any updates for `_form.html.haml` from upstream you will need to repeat the procedure each time.
+
+
+## Customize the snippet identifier
+
+By default, a new snippet named "email-#{mailer_class_name}-#{mailer_action}" (e.g. "email-account_mailer-confirmation_email") is created. If you want to customize it, you can provide the identifier as an argument:
+
+    # confirmation_email.html.slim
+    # follow this format: email-XXX-YYY
+    = cms_email_snippet("email-active_user-monthly_update")
+
+
+## Namespace the REP routes
+
+You may want to access the preview page at /admins path. If you use namespace to wrap the Engine route, it will cause problem, because there are some url generation inside the gem does not take care namespace. You should only change the routes, "at" value.
+
+    # main app routes.rb
+    mount RailsEmailPreview::Engine, at: 'admins/emails'
