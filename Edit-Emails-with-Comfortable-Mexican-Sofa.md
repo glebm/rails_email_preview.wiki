@@ -58,11 +58,11 @@ NB: If customized like this, to receive any updates for `_form.html.haml` from u
 
 ## Customize the snippet identifier
 
-By default, a new snippet named "email-#{mailer_class_name}-#{mailer_action}" (e.g. "email-account_mailer-confirmation_email") is created. If you want to customize it, you can provide the identifier as an argument:
+By default, a new snippet named "email-#{mailer_class_name}-#{mailer_action}" (e.g. "email-account_mailer-confirmation_email") is created. If you want to customize it, you can provide the identifier as an argument (without the 'email-' prefix):
 
     # confirmation_email.html.slim
-    # follow this format: email-XXX-YYY
-    = cms_email_snippet("email-active_user-monthly_update")
+    # follow this format: mailer_class-mailer_action
+    = cms_email_snippet("active_user-monthly_update")
 
 
 ## Namespace the REP routes
