@@ -56,7 +56,7 @@ You need to have `gem 'haml'` in your Gemfile or reformat the view to your templ
 NB: If customized like this, to receive any updates for `_form.html.haml` from upstream you will need to repeat the procedure each time.
 
 
-## Customize the snippet identifier
+## Customize snippet identifier
 
 By default, a new snippet named "email-#{mailer_class_name}-#{mailer_action}" (e.g. "email-account_mailer-confirmation_email") is created. If you want to customize it, you can provide the identifier as an argument (without the 'email-' prefix):
 
