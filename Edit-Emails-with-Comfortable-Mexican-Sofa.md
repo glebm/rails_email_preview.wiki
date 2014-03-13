@@ -20,21 +20,42 @@ Now in your email you can use subject and body from the automatically associated
     # confirmation_email.html.slim
     = cms_email_snippet 
 
-Note that you can use `{{cms:helper:}}` tag to call methods with string arguments from the rendering context (CMS feature). Just define the helpers (then use them like in the screenshot above):
+### Helper methods
 
-    # app/helpers/mailer_helper.rb:
-    # usage: {{cms:helper:confirmation_link:Confirm your account}}
-    def confirmation_link(text = 'Confirm account')
-      link_to text, confirmation_url(@resource, confirmation_token: @resource.confirmation_token)
-    end
+You can define helper methods in helpers. 
 
-You can add a filter around cms_email_snippet, e.g. to render in Markdown using [kramdown](https://github.com/gettalong/kramdown):
+```ruby
+# app/helpers/emails_cms_helper.rb
+module EmailsCmsHelper
+  def greeting
+    t('email.greeting', name: @user.name)
+  end
+end
+```
+
+```ruby
+class MyMailer ...
+  helper :emails_cms
+```
+
+Use like so:
+
+```markdown
+{{cms:helper:greeting}}
+You have one new message
+```
+
+### Markdown
+
+Add a filter around cms_email_snippet to render in Markdown using [kramdown](https://github.com/gettalong/kramdown):
 
     def cms_email_snippet(*args)
       Kramdown::Document.new(super).to_html.html_safe
     end
 
-You can customize the link's style via `config.edit_link_style` css.
+### Styles
+
+You can customize the link's style via `config.edit_link_style` CSS string.
 
 ## Rich text / markup editor
 
