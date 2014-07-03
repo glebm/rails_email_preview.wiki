@@ -28,8 +28,7 @@ Use subject and body from the automatically associated CMS snippet:
 In the mailer, use `cms_email_subject` for an editable subject (e.g. in `account_mailer.rb`):
 
     def confirmation_email(user_id)
-      # you can provide values to be interpolated with %{}
-      # e.g. "Hello %{user}"
+      # you can provide values to be interpolated with %{}, e.g. "Hello %{user}"
       mail subject: cms_email_subject(user: find_user(user_id).name)
     end
 
