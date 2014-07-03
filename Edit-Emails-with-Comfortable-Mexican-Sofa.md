@@ -2,13 +2,30 @@ Comfortable mexican sofa provides editable snippets on a per-site basis (sites c
 
 ![CMS integration screenshot](https://raw.github.com/glebm/rails_email_preview/master/doc/img/rep-edit-sofa.png)
 
-Simply add this to an initializer:
+## Set up
+
+Add this to an initializer:
 
     require 'rails_email_preview/integrations/comfortable_mexica_sofa'
 
-This will make `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content pointing to a customized snippet edit page.
+This makes `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content pointing to a customized snippet edit page.
 
-Now in your email you can use subject and body from the automatically associated CMS snippet: 
+### Rubinius
+
+Rubinus has [an issue](https://github.com/rubinius/rubinius/issues/3081) with autoload, add this to the initializer to work around:
+
+```ruby
+# `defined?` is broken for autoload in rbx-2.2.7, trigger it manually
+# do it on every request in development, as classes may be cleared for reloading
+Rails.application.config.to_prepare do
+  ::Comfy::Cms::Snippet 
+end
+```
+
+## Usage
+Use subject and body from the automatically associated CMS snippet:
+
+In the mailer:
 
     # account_mailer.rb
     def confirmation_email(user_id)
@@ -17,12 +34,14 @@ Now in your email you can use subject and body from the automatically associated
       mail subject: cms_email_subject(user: find_user(user_id).name)
     end
 
+In the view:
+
     # confirmation_email.html.slim
     = cms_email_snippet 
 
-### Helper methods
+### Helper methods 
 
-You can define helper methods in helpers. 
+You can define helper methods in helpers, and use them in the CMS content. 
 
 ```ruby
 # app/helpers/emails_cms_helper.rb
