@@ -16,7 +16,7 @@ Rubinus has [an issue](https://github.com/rubinius/rubinius/issues/3081) with au
 
 ```ruby
 # `defined?` is broken for autoload in rbx-2.2.7, trigger it manually
-# do it on every request in development, as classes may be cleared for reloading
+# do it on every request in development, as classes may be cleared for reload
 Rails.application.config.to_prepare do
   ::Comfy::Cms::Snippet 
 end
