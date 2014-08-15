@@ -10,9 +10,9 @@ Add this to an initializer:
 
 This makes `cms_email_subject` and `cms_email_snippet` methods available to your mailers; when rendered in preview, this will add an `Edit` link to the content pointing to a customized snippet edit page.
 
-### Rubinius
+### Autoload issues
 
-Rubinus has [an issue](https://github.com/rubinius/rubinius/issues/3081) with autoload, add this to the initializer to work around:
+Rubinus has [an issue](https://github.com/rubinius/rubinius/issues/3081) with autoload. MRI also seems to be affected when using Comfortable Mexican Sofa >= 1.12. Add this to the initializer to work around:
 
 ```ruby
 # `defined?` is broken for autoload in rbx-2.2.7, trigger it manually
