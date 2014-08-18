@@ -12,13 +12,14 @@ This makes `cms_email_subject` and `cms_email_snippet` methods available to your
 
 ### Autoload issues
 
-Rubinus has [an issue](https://github.com/rubinius/rubinius/issues/3081) with autoload. MRI also seems to be affected when using Comfortable Mexican Sofa >= 1.12. Add this to the initializer to work around:
+Rubinus has [an issue](https://github.com/rubinius/rubinius/issues/3081) with autoload. MRI also seems to be affected when using Comfortable Mexican Sofa >= 1.12. Add this to the initializer if you use CMS >= 1.12 as a workaround:
 
 ```ruby
 # `defined?` is broken for autoload in rbx-2.2.7, trigger it manually
 # do it on every request in development, as classes may be cleared for reload
 Rails.application.config.to_prepare do
   ::Comfy::Cms::Snippet 
+  ::Comfy::Cms::Site
 end
 ```
 
