@@ -45,7 +45,7 @@ class MyMailer ...
 Use like so:
 
 ```markdown
-{{cms:helper:greeting}}
+{{ cms:helper greeting }}
 You have one new message
 ```
 
